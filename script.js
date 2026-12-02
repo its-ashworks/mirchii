@@ -1608,7 +1608,6 @@ document.addEventListener(
 
     }
 );
-
 /* FOOTER PIXEL MOSAIC */
 
 (() => {
@@ -1616,77 +1615,188 @@ document.addEventListener(
 
     if (!mosaic) return;
 
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    canvas.setAttribute("aria-hidden", "true");
+    mosaic.replaceChildren(canvas);
+
+    const styles = getComputedStyle(mosaic);
+
     const colors = [
-        "var(--burgundy)",
-        "var(--burgundy)",
-        "var(--crimson)",
-        "var(--crimson)",
-        "var(--bronze)",
-        "var(--sand)",
-        "var(--ivory)"
+        styles.getPropertyValue("--burgundy").trim(),
+        styles.getPropertyValue("--burgundy").trim(),
+        styles.getPropertyValue("--crimson").trim(),
+        styles.getPropertyValue("--crimson").trim(),
+        styles.getPropertyValue("--bronze").trim(),
+        styles.getPropertyValue("--sand").trim(),
+        styles.getPropertyValue("--ivory").trim()
     ];
 
+    let pixels = [];
+    let width = 0;
+    let height = 0;
+    let pixelSize = 7;
+
+    let animationFrame = null;
+    let lastFrame = 0;
+    let isVisible = false;
+
     function createPixels() {
-        mosaic.innerHTML = "";
+        width = mosaic.clientWidth;
+        height = mosaic.clientHeight;
 
-        const desktop = window.innerWidth >= 1024;
+        const desktop = desktopScreen.matches;
         const size = desktop ? 11 : 9;
-        const columns = Math.floor(mosaic.clientWidth / size);
-        const rows = Math.floor(mosaic.clientHeight / size);
 
-        const fragment = document.createDocumentFragment();
+        pixelSize = desktop ? 9 : 7;
+
+        const dpr = Math.min(
+            window.devicePixelRatio || 1,
+            2
+        );
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const columns = Math.floor(width / size);
+        const rows = Math.floor(height / size);
+
+        pixels = [];
 
         for (let x = 0; x < columns; x++) {
 
-            const height = Math.min(
-    rows,
-    Math.floor(
-        3 + Math.random() * 5 +
-        (Math.sin(x * 0.45) + 1) * 3
-    )
-);
+            const columnHeight = Math.min(
+                rows,
+                Math.floor(
+                    3 + Math.random() * 5 +
+                    (Math.sin(x * 0.45) + 1) * 3
+                )
+            );
 
-            for (let y = 0; y < height; y++) {
+            for (let y = 0; y < columnHeight; y++) {
 
-                if (y > 2 && Math.random() < 0.28) continue;
+                if (y > 2 && Math.random() < 0.28) {
+                    continue;
+                }
 
-                const pixel = document.createElement("span");
+                pixels.push({
+                    x: x * size,
+                    y: height - y * size - pixelSize,
 
-                pixel.className = "footer-pixel";
+                    color: colors[
+                        Math.floor(Math.random() * colors.length)
+                    ],
 
-                pixel.style.left = `${x * size}px`;
-                pixel.style.bottom = `${y * size}px`;
-
-                pixel.style.setProperty(
-                    "--pixel-color",
-                    colors[Math.floor(Math.random() * colors.length)]
-                );
-
-                pixel.style.setProperty(
-                    "--duration",
-                    `${3 + Math.random() * 5}s`
-                );
-
-                pixel.style.setProperty(
-                    "--delay",
-                    `${-Math.random() * 8}s`
-                );
-
-                fragment.appendChild(pixel);
+                    duration: 3000 + Math.random() * 5000,
+                    delay: Math.random() * 8000
+                });
             }
         }
 
-        mosaic.appendChild(fragment);
+        drawPixels(performance.now());
     }
+
+    function drawPixels(time) {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const pixel of pixels) {
+
+            const phase =
+                ((time + pixel.delay) / pixel.duration) *
+                Math.PI;
+
+            const glow =
+                (1 - Math.cos(phase)) / 2;
+
+            ctx.globalAlpha = reducedMotion.matches
+                ? 0.6
+                : 0.15 + glow * 0.7;
+
+            ctx.fillStyle = pixel.color;
+
+            ctx.fillRect(
+                pixel.x,
+                pixel.y,
+                pixelSize,
+                pixelSize
+            );
+        }
+
+        ctx.globalAlpha = 1;
+    }
+
+    function animate(time) {
+
+        if (
+            !isVisible ||
+            document.hidden ||
+            reducedMotion.matches
+        ) {
+            animationFrame = null;
+            return;
+        }
+
+        // Limit animation to approximately 30 FPS
+
+        if (time - lastFrame >= 1000 / 30) {
+            drawPixels(time);
+            lastFrame = time;
+        }
+
+        animationFrame = requestAnimationFrame(animate);
+    }
+
+    function updateAnimation() {
+
+        if (animationFrame !== null) {
+            cancelAnimationFrame(animationFrame);
+            animationFrame = null;
+        }
+
+        if (
+            isVisible &&
+            !document.hidden &&
+            !reducedMotion.matches
+        ) {
+            lastFrame = 0;
+            animationFrame = requestAnimationFrame(animate);
+        } else {
+            drawPixels(performance.now());
+        }
+    }
+
+    const visibilityObserver = new IntersectionObserver(
+        entries => {
+            isVisible = entries[0].isIntersecting;
+            updateAnimation();
+        }
+    );
+
+    visibilityObserver.observe(mosaic);
+
+    const resizeObserver = new ResizeObserver(() => {
+        createPixels();
+    });
+
+    resizeObserver.observe(mosaic);
+
+    document.addEventListener(
+        "visibilitychange",
+        updateAnimation
+    );
+
+    reducedMotion.addEventListener(
+        "change",
+        updateAnimation
+    );
 
     createPixels();
 
-    let resizeTimer;
-
-    window.addEventListener("resize", () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(createPixels, 200);
-    });
 })();
 
 /* ========================================
@@ -1915,5 +2025,45 @@ machine.addEventListener("click", () => {
         }, 1000);
 
     });
+
+})();
+
+/* GOOGLE MAPS - OPTIMIZED LAZY LOADING */
+
+(function () {
+
+    const map = document.querySelector(".visit-map iframe");
+
+    if (!map || !map.dataset.src) return;
+
+    function loadMap() {
+        map.src = map.dataset.src;
+        map.removeAttribute("data-src");
+    }
+
+    if (!("IntersectionObserver" in window)) {
+        loadMap();
+        return;
+    }
+
+    const mapObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                loadMap();
+                mapObserver.disconnect();
+
+            }
+
+        });
+
+    }, {
+        rootMargin: "200px",
+        threshold: 0
+    });
+
+    mapObserver.observe(map);
 
 })();

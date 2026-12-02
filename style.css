@@ -2300,7 +2300,6 @@ a:focus-visible {
     }
 
 }
-
 /* FOOTER PIXEL MOSAIC */
 
 .footer-pixels {
@@ -2309,45 +2308,19 @@ a:focus-visible {
     position: relative;
     overflow: hidden;
     background: var(--footer-bg);
-    margin-top: 0px;
+    margin-top: 0;
     pointer-events: none;
 }
 
-.footer-pixel {
-    position: absolute;
-    width: 7px;
-    height: 7px;
-    background: var(--pixel-color);
-    opacity: 0.6;
-    animation: pixelGlow var(--duration) ease-in-out infinite alternate;
-    animation-delay: var(--delay);
-}
-
-@keyframes pixelGlow {
-    0% {
-        opacity: 0.15;
-    }
-
-    100% {
-        opacity: 0.85;
-    }
+.footer-pixels canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 @media (min-width: 1024px) {
     .footer-pixels {
         height: 200px;
-    }
-
-    .footer-pixel {
-        width: 9px;
-        height: 9px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .footer-pixel {
-        animation: none;
-        opacity: 0.6;
     }
 }
 /* PREMIUM FIXED HEADER */
