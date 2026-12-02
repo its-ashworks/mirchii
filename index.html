@@ -44,7 +44,7 @@
 
     <a href="#contact">Visit Us</a>
 
-    <a href="#faq">FAQs</a>
+    <a href="menu.html">Menu</a>
 
 </nav>
 
@@ -61,7 +61,6 @@
     <!-- Dropdown Navigation -->
     <nav class="dropdown-menu" id="dropdown-menu">
     <a href="#home">Home</a>
-    <a href="menu.html">Menu</a>
     <a href="#about">About Us</a>
     <a href="#celebrate">Celebrate with Mirchi</a>
     <a href="#contact">Visit Us</a>
@@ -149,7 +148,7 @@
                 <!-- NORTH INDIAN -->
                 <div class="food-slide">
                     <div class="food-image north-indian-glow">
-                        <img src="north-indian.jpg" alt="North Indian food">
+                        <img src="north-indian.webp" alt="North Indian food">
                     </div>
                     <h3>North Indian</h3>
                     <p class="food-hindi">उत्तर भारतीय</p>
@@ -158,7 +157,7 @@
                 <!-- INDO-CHINESE -->
                 <div class="food-slide">
                     <div class="food-image chinese-glow">
-                        <img src="chinese.jpg" alt="Indo-Chinese food">
+                        <img src="chinese.webp" alt="Indo-Chinese food">
                     </div>
                     <h3>Indo-Chinese</h3>
                     <p class="food-hindi">इंडो-चाइनीज़</p>
@@ -167,7 +166,7 @@
                 <!-- TANDOOR -->
                 <div class="food-slide">
                     <div class="food-image tandoor-glow">
-                        <img src="tandoor.jpg" alt="Tandoor food">
+                        <img src="tandoor.webp" alt="Tandoor food">
                     </div>
                     <h3>Tandoor</h3>
                     <p class="food-hindi">तंदूरी</p>
@@ -176,7 +175,7 @@
                 <!-- ROLLS -->
                 <div class="food-slide">
                     <div class="food-image rolls-glow">
-                        <img src="rolls.jpg" alt="Delicious rolls">
+                        <img src="rolls.webp" alt="Delicious rolls">
                     </div>
                     <h3>Rolls</h3>
                     <p class="food-hindi">रोल्स</p>
@@ -185,7 +184,7 @@
                 <!-- MORE TO EXPLORE -->
                 <div class="food-slide">
                     <div class="food-image biryani-glow">
-                        <img src="biryani.jpg" alt="biryani">
+                        <img src="biryani.webp" alt="biryani">
                     </div>
                     <h3>Explore More</h3>
                     <p class="food-hindi">और भी बहुत कुछ</p>
@@ -551,68 +550,295 @@
         <p class="visit-hours">
             1:00 PM — 11:00 PM
         </p>
+<div class="visit-buttons">
 
-        <div class="visit-buttons">
+    <!-- COPY LOCATION -->
 
-            <!-- GET DIRECTIONS -->
+    <button type="button"
+            class="visit-copy"
+            id="copy-location">
 
-            <a href="https://www.google.com/maps/dir/?api=1&destination=25.7167582,85.1393996"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="visit-direction">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="12" rx="2"/>
+            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+        </svg>
 
-                Get Directions ↗
+        <span id="copy-location-text" aria-live="polite">
+            Copy Location
+        </span>
 
-            </a>
+    </button>
 
-            <div class="visit-secondary-buttons">
+    <!-- GET DIRECTIONS -->
 
-                <!-- COPY LOCATION -->
+    <a href="https://www.google.com/maps/dir/?api=1&destination=25.7167582,85.1393996"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="visit-direction">
+
+        Get Directions ↗
+
+    </a>
+
+</div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT RECEIPT SECTION -->
+
+<section class="contact-receipt" id="receipt">
+
+    <p class="receipt-eyebrow">STAY CONNECTED</p>
+
+    <h2 class="receipt-heading">
+        A little something
+        <span>to keep.</span>
+    </h2>
+
+    <div class="receipt-assembly">
+
+        
+        <!-- Receipt Printer -->
+
+        <button type="button"
+                class="receipt-machine"
+                id="receipt-machine"
+                aria-label="Print Mirchi contact receipt"
+                aria-controls="receipt-feed"
+                aria-expanded="false">
+
+            <svg viewBox="0 0 300 137"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+
+                <defs>
+
+                    <linearGradient id="receipt-top"
+                                    x2="0" y2="1">
+                        <stop stop-color="#5b4b40"/>
+                        <stop offset=".35" stop-color="#342b26"/>
+                        <stop offset="1" stop-color="#211a16"/>
+                    </linearGradient>
+
+                    <linearGradient id="receipt-body"
+                                    x2=".2" y2="1">
+                        <stop stop-color="#39302a"/>
+                        <stop offset=".45" stop-color="#241c18"/>
+                        <stop offset="1" stop-color="#130e0c"/>
+                    </linearGradient>
+
+                    <linearGradient id="receipt-metal">
+                        <stop stop-color="#554232"/>
+                        <stop offset=".5" stop-color="#ae9674"/>
+                        <stop offset="1" stop-color="#514132"/>
+                    </linearGradient>
+
+                    <radialGradient id="receipt-button">
+                        <stop stop-color="#53483c"/>
+                        <stop offset="1" stop-color="#201916"/>
+                    </radialGradient>
+
+                </defs>
+
+                <ellipse cx="150" cy="126"
+                         rx="135" ry="8"
+                         fill="#000" opacity=".6"/>
+
+                <rect x="28" y="110"
+                      width="31" height="15"
+                      rx="5" fill="#15100e"/>
+
+                <rect x="241" y="110"
+                      width="31" height="15"
+                      rx="5" fill="#15100e"/>
+
+                <path d="M34 5 Q20 5 15 18
+                         L4 43 Q0 53 12 60
+                         H288 Q300 53 296 43
+                         L285 18 Q280 5 266 5Z"
+                      fill="url(#receipt-top)"
+                      stroke="#665747"/>
+
+                <path d="M31 8 H269"
+                      stroke="#9a8670"
+                      opacity=".5"/>
+
+                <path d="M34 23 H266"
+                      stroke="#b09a7d"
+                      opacity=".6"/>
+
+                <path d="M12 43 Q150 49 288 43
+                         L288 99 Q288 118 269 118
+                         H31 Q12 118 12 99Z"
+                      fill="url(#receipt-body)"
+                      stroke="#594a3e"/>
+
+                <path d="M14 48 Q150 54 286 48"
+                      fill="none"
+                      stroke="url(#receipt-metal)"
+                      stroke-width="1.5"/>
+
+                <rect x="29" y="59"
+                      width="242" height="44"
+                      rx="7" fill="#1c1512"
+                      stroke="#46392f"/>
+
+                <text x="53" y="84"
+                      fill="#d4c2a5"
+                      font-family="Georgia"
+                      font-size="19"
+                      letter-spacing="3">
+                    MIRCHI
+                </text>
+
+                <text x="54" y="96"
+                      fill="#8e7b64"
+                      font-size="6"
+                      letter-spacing="2">
+                    TASTE OF BIHAR
+                </text>
+
+                <circle cx="247" cy="81" r="15"
+                        fill="#0c0907"
+                        stroke="#77634d"/>
+
+                <circle cx="247" cy="81" r="11.5"
+                        fill="url(#receipt-button)"
+                        stroke="#a28e6f"
+                        stroke-width=".6"/>
+
+                <path d="M243 77 H251 V84 H243Z
+                         M245 74 H249 V77
+                         M245 84 V88 H249 V84"
+                      stroke="#eee1c6"
+                      stroke-width="1"
+                      fill="none"/>
+
+                <circle class="receipt-led"
+                        cx="220" cy="81" r="2.5"/>
+
+                <path d="M36 112 H264"
+                      stroke="#75614e"
+                      opacity=".3"/>
+
+         <!-- Bottom printing slot -->
+
+                <rect x="24" y="108"
+                     width="252" height="15"
+                     rx="5"
+                     fill="#080605"
+                    stroke="#7e6b56"/>
+
+                    <rect class="receipt-paper-edge"
+                     x="27" y="115"
+                     width="246" height="8"
+                     fill="#EEE1C6"
+                     opacity="0"/>
+
+            </svg>
+
+        </button>
+
+        <div class="receipt-feed" id="receipt-feed" inert>
+
+            <div class="receipt-paper" id="receipt-paper">
+
+                <div class="receipt-brand">Mirchi.</div>
+
+                <p class="receipt-tagline">TASTE OF BIHAR</p>
+
+                <div class="receipt-rule"></div>
+
+                <div class="receipt-line">
+                    <span>Good food</span>
+                    <span>Always</span>
+                </div>
+
+                <div class="receipt-line">
+                    <span>Good company</span>
+                    <span>Unlimited</span>
+                </div>
+
+                <div class="receipt-line">
+                    <span>Good memories</span>
+                    <span>On the house</span>
+                </div>
+
+                <div class="receipt-rule"></div>
+
+                <div class="receipt-line receipt-total">
+                    <span>TOTAL</span>
+                    <span>Priceless.</span>
+                </div>
+
+                <div class="receipt-rule"></div>
 
                 <button type="button"
-                        class="visit-copy"
-                        id="copy-location">
-
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="8" y="8" width="12" height="12" rx="2"/>
-                        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
-                    </svg>
-
-                    <span id="copy-location-text" aria-live="polite">
-                        Copy Location
-                    </span>
-
+                        class="receipt-action"
+                        id="receipt-call">
+                    <span>☎ &nbsp; Give us a ring</span>
+                    <span>↗</span>
                 </button>
 
-                <!-- CALL RESTAURANT -->
-
-                <a href="tel:+918340716685"
-                   class="visit-call">
-
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2
-                        19.79 19.79 0 0 1-8.63-3.07
-                        19.5 19.5 0 0 1-6-6
-                        19.79 19.79 0 0 1-3.07-8.67
-                        A2 2 0 0 1 4.11 2h3
-                        a2 2 0 0 1 2 1.72
-                        12.84 12.84 0 0 0 .7 2.81
-                        a2 2 0 0 1-.45 2.11L8.09 9.91
-                        a16 16 0 0 0 6 6l1.27-1.27
-                        a2 2 0 0 1 2.11-.45
-                        12.84 12.84 0 0 0 2.81.7
-                        A2 2 0 0 1 22 16.92z"/>
-                    </svg>
-
-                    Call Us
-
+                <a class="receipt-action"
+                   href="https://wa.me/918340716685"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <span>◉ &nbsp; Drop us a message</span>
+                    <span>↗</span>
                 </a>
+
+                <button type="button"
+                        class="receipt-action receipt-save"
+                        id="receipt-save">
+                    Save our contact ↓
+                </button>
+
+                <div class="receipt-barcode"
+                     aria-hidden="true"></div>
+
+                <p class="receipt-goodbye">फिर मिलेंगे!</p>
 
             </div>
 
         </div>
 
+
     </div>
+
+    <p class="receipt-hint"
+       id="receipt-hint"
+       aria-live="polite">
+        TAP THE MACHINE TO PRINT
+    </p>
+
+    <!-- Call Selection Panel -->
+
+    <dialog class="receipt-call-dialog"
+            id="receipt-call-dialog">
+
+        <button type="button"
+                class="receipt-dialog-close"
+                id="receipt-dialog-close"
+                aria-label="Close call options">
+            ×
+        </button>
+
+        <h3>Give us a ring.</h3>
+
+        <p>Choose a number to call Mirchi.</p>
+
+        <a href="tel:+919931981948">
+            +91 99319 81948 ↗
+        </a>
+
+        <a href="tel:+918340716685">
+            +91 83407 16685 ↗
+        </a>
+
+    </dialog>
 
 </section>
 
@@ -1087,7 +1313,7 @@
 
    <!-- Glowing Pixel Mosaic -->
 <div class="footer-pixels" id="footer-pixels" aria-hidden="true"></div>
- 
+
 </footer>
 
 <script src="script.js"></script>

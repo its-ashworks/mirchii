@@ -1666,3 +1666,232 @@ document.addEventListener(
         resizeTimer = setTimeout(createPixels, 200);
     });
 })();
+
+/* ========================================
+   MIRCHI CONTACT RECEIPT
+======================================== */
+
+(function () {
+
+    const machine = document.getElementById("receipt-machine");
+    const feed = document.getElementById("receipt-feed");
+    const paper = document.getElementById("receipt-paper");
+    const hint = document.getElementById("receipt-hint");
+
+    if (!machine || !feed || !paper || !hint) return;
+
+    const paperEdge = machine.querySelector(".receipt-paper-edge");
+
+    let printing = false;
+    let printed = false;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+
+/* Print the receipt downwards */
+
+machine.addEventListener("click", () => {
+
+    if (printing || printed) return;
+
+    printing = true;
+
+    machine.classList.add("printing");
+
+    hint.textContent = "PRINTING YOUR RECEIPT…";
+
+    const paperHeight = paper.getBoundingClientRect().height;
+
+    const duration = reducedMotion.matches ? 0 : 4200;
+
+    let startTime;
+
+
+    function printFrame(currentTime) {
+
+        if (startTime === undefined) {
+            startTime = currentTime;
+        }
+
+        const elapsed = currentTime - startTime;
+
+        const progress = duration
+            ? Math.min(elapsed / duration, 1)
+            : 1;
+
+
+        /* Realistic thermal printer feeding */
+
+        const pulses = 24;
+
+        const cycle = progress * pulses;
+
+        const completedCycles = Math.floor(cycle);
+
+        const currentCycle = cycle - completedCycles;
+
+        const movement = Math.min(currentCycle / 0.85, 1);
+
+        const smoothMovement =
+            movement * movement * (3 - 2 * movement);
+
+        const feedProgress = Math.min(
+            (completedCycles + smoothMovement) / pulses,
+            1
+        );
+
+
+        /* Move paper downwards */
+
+        const visibleHeight = paperHeight * feedProgress;
+
+        feed.style.height = visibleHeight + "px";
+
+        paper.style.transform =
+            `translateY(${visibleHeight - paperHeight}px)`;
+
+
+        /* Show paper inside the printing slot */
+
+        if (paperEdge && visibleHeight > 5) {
+
+            paperEdge.setAttribute("opacity", "1");
+
+        }
+
+
+        /* Continue printing */
+
+        if (progress < 1) {
+
+            requestAnimationFrame(printFrame);
+
+        } else {
+
+            printing = false;
+            printed = true;
+
+            feed.style.height = paperHeight + "px";
+
+            paper.style.transform = "translateY(0)";
+
+            machine.classList.remove("printing");
+
+            machine.setAttribute("aria-expanded", "true");
+
+            feed.removeAttribute("inert");
+
+            hint.textContent =
+                "A LITTLE SOMETHING, JUST FOR YOU";
+
+        }
+
+    }
+
+    requestAnimationFrame(printFrame);
+
+});    /* Keep receipt height correct after resizing */
+
+    if ("ResizeObserver" in window) {
+
+        const receiptObserver = new ResizeObserver(() => {
+
+            if (printed) {
+
+                feed.style.height =
+                    paper.getBoundingClientRect().height + "px";
+
+            }
+
+        });
+
+        receiptObserver.observe(paper);
+
+    }
+
+
+    /* Call selection panel */
+
+    const callButton = document.getElementById("receipt-call");
+
+    const callDialog = document.getElementById(
+        "receipt-call-dialog"
+    );
+
+    const closeDialog = document.getElementById(
+        "receipt-dialog-close"
+    );
+
+    callButton.addEventListener("click", () => {
+
+        callDialog.showModal();
+
+    });
+
+    closeDialog.addEventListener("click", () => {
+
+        callDialog.close();
+
+    });
+
+    callDialog.addEventListener("click", (event) => {
+
+        if (event.target === callDialog) {
+
+            callDialog.close();
+
+        }
+
+    });
+
+
+    /* Save Mirchi as a phone contact */
+
+    const saveButton = document.getElementById("receipt-save");
+
+    saveButton.addEventListener("click", () => {
+
+        const contact = [
+
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            "N:Mirchi;;;;",
+            "FN:Mirchi - Taste of Bihar",
+            "ORG:Mirchi - Taste of Bihar",
+            "TEL;TYPE=WORK,VOICE:+919931981948",
+            "TEL;TYPE=WORK,VOICE:+918340716685",
+            "URL:https://its-ashworks.github.io/mirchii/",
+            "END:VCARD"
+
+        ].join("\r\n") + "\r\n";
+
+        const file = new Blob(
+            [contact],
+            { type: "text/vcard;charset=utf-8" }
+        );
+
+        const fileURL = URL.createObjectURL(file);
+
+        const downloadLink = document.createElement("a");
+
+        downloadLink.href = fileURL;
+
+        downloadLink.download = "Mirchi-Contact.vcf";
+
+        document.body.appendChild(downloadLink);
+
+        downloadLink.click();
+
+        downloadLink.remove();
+
+        setTimeout(() => {
+
+            URL.revokeObjectURL(fileURL);
+
+        }, 1000);
+
+    });
+
+})();

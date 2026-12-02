@@ -50,9 +50,6 @@ body {
     transition: transform .4s ease;
 }
 
-body.scrolled .header {
-    transform: translateY(-100%);
-}
 
 .logo img {
     display: block;
@@ -2352,4 +2349,610 @@ a:focus-visible {
         animation: none;
         opacity: 0.6;
     }
+}
+/* PREMIUM FIXED HEADER */
+
+:root {
+    --header-height: 68px;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    padding: 15px 5%;
+    box-sizing: border-box;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--espresso);
+    border-bottom: 1px solid rgba(162, 142, 111, 0.18);
+
+    box-shadow: none;
+    transform: none;
+    transition: none;
+}
+
+/* Mirchi Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo img {
+    display: block;
+    width: 80px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Header Navigation */
+
+.header-quick-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-left: auto;
+    margin-right: 16px;
+}
+
+.header-quick-links a {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    color: var(--ivory);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.header-quick-links a:hover {
+    color: var(--bronze);
+}
+
+/* Keep Header Visible While Scrolling */
+
+body.scrolled .header {
+    transform: none;
+    background: var(--espresso);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* Hamburger */
+
+.hamburger {
+    width: 38px;
+    height: 38px;
+    background: transparent;
+    border: none;
+    flex-shrink: 0;
+}
+
+.hamburger span {
+    width: 19px;
+}
+
+/* Dropdown Menu */
+
+.dropdown-menu {
+    top: calc(100% + 8px);
+    right: 5%;
+}
+
+/* Restaurant Opening Status */
+
+.restaurant-timing {
+    top: calc(var(--header-height) + 15px);
+}
+
+/* Fixed Header Scroll Adjustment */
+
+html {
+    scroll-padding-top: calc(var(--header-height) + 15px);
+}
+
+#celebrate,
+#contact,
+#faq {
+    scroll-margin-top: 0;
+}
+
+/* Keep Footer Decoration Below Header */
+
+.footer-decoration {
+    top: var(--header-height);
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 360px) {
+
+    .header-quick-links {
+        gap: 12px;
+        margin-right: 10px;
+    }
+
+    .header-quick-links a {
+        font-size: 12px;
+    }
+
+}
+
+/* Laptop and Desktop Header */
+
+@media (min-width: 1024px) {
+
+    :root {
+        --header-height: 76px;
+    }
+
+    .header {
+        padding: 20px 4%;
+    }
+
+    .logo img {
+        width: 115px;
+    }
+
+    .header-quick-links {
+        gap: 25px;
+        margin-right: 22px;
+    }
+
+    .header-quick-links a {
+        font-size: 14px;
+    }
+
+    .dropdown-menu {
+        right: 4%;
+    }
+
+}
+/* VISIT US - SIDE BY SIDE BUTTONS */
+
+.visit-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.visit-buttons .visit-copy,
+.visit-buttons .visit-direction {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 8px;
+    box-sizing: border-box;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    border-radius: 4px;
+}
+
+/* ========================================
+   CONTACT RECEIPT
+======================================== */
+
+.contact-receipt {
+    background: var(--espresso);
+    padding: 55px 5% 65px;
+    text-align: center;
+    scroll-margin-top: 90px;
+}
+
+.receipt-eyebrow {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--bronze);
+    margin: 0 0 12px;
+}
+
+.receipt-heading {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ivory);
+    margin: 0 0 30px;
+}
+
+.receipt-heading span {
+    display: block;
+    font-style: italic;
+    color: var(--bronze);
+    margin-top: 4px;
+}
+
+
+/* Printer assembly */
+
+.receipt-assembly {
+    width: 290px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+
+/* Paper feeding area */
+
+.receipt-feed {
+    width: 82%;
+    height: 0;
+    overflow: hidden;
+    position: relative;
+    margin: -15px auto 0;
+    overflow-anchor: none;
+}
+
+.receipt-paper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transform: translateY(-100%);
+    will-change: transform;
+
+    box-sizing: border-box;
+    padding: 16px 14px 20px;
+
+    background: linear-gradient(
+        90deg,
+        #d9cbb0,
+        #f2e7d0 5%,
+        #f2e7d0 95%,
+        #d9cbb0
+    );
+
+    color: #30231d;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 1.35;
+    text-align: left;
+}
+
+
+/* Serrated paper edge */
+
+.receipt-paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--espresso) 25%,
+            transparent 25%
+        ) 0 0 / 8px 8px,
+
+        linear-gradient(
+            225deg,
+            var(--espresso) 25%,
+            transparent 25%
+        ) 0 0 / 8px 8px;
+}
+
+
+/* Receipt typography */
+
+.receipt-brand {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-style: italic;
+    line-height: 1;
+    color: #241012;
+    text-align: center;
+    margin: 0 0 4px;
+}
+
+.receipt-tagline {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+    margin: 0;
+}
+
+.receipt-rule {
+    border-top: 1px dashed #9d8c74;
+    margin: 8px 0;
+}
+
+.receipt-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 3px 0;
+}
+
+.receipt-total {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.receipt-total span:last-child {
+    color: var(--burgundy);
+}
+
+
+/* Contact actions */
+
+.receipt-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    border: none;
+    background: transparent;
+
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 1.4;
+
+    color: #482025;
+    text-decoration: none;
+    text-align: left;
+
+    padding: 10px 0;
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.receipt-action:hover {
+    color: var(--burgundy);
+}
+
+.receipt-save {
+    border: 1px solid var(--burgundy);
+    justify-content: center;
+    padding: 9px;
+    margin: 5px 0 8px;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.receipt-save:hover {
+    background: var(--burgundy);
+    color: var(--ivory);
+}
+
+
+/* Decorative barcode */
+
+.receipt-barcode {
+    height: 26px;
+    width: 88%;
+    margin: 7px auto;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #2d211b 0 2px,
+        transparent 2px 4px,
+        #2d211b 4px 5px,
+        transparent 5px 8px,
+        #2d211b 8px 11px,
+        transparent 11px 13px
+    );
+}
+
+.receipt-goodbye {
+    text-align: center;
+    color: var(--burgundy);
+    font-size: 17px;
+    margin: 4px 0 0;
+}
+
+
+/* Printer machine */
+
+.receipt-machine {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+    width: 100%;
+
+    border: none;
+    padding: 0;
+    background: transparent;
+
+    cursor: pointer;
+
+    filter: drop-shadow(
+        0 12px 12px rgba(0, 0, 0, 0.5)
+    );
+
+    transition: transform 0.2s ease;
+}
+
+.receipt-machine svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.receipt-machine:active {
+    transform: scale(0.985);
+}
+
+.receipt-machine:disabled {
+    cursor: default;
+}
+
+.receipt-led {
+    fill: #9eae82;
+}
+
+.receipt-machine.printing .receipt-led {
+    animation: receiptBlink 0.35s infinite alternate;
+}
+
+@keyframes receiptBlink {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.15;
+    }
+}
+
+
+/* Printing instructions */
+
+.receipt-hint {
+    font-family: var(--font-ui);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--bronze);
+    margin: 17px 0 0;
+}
+
+
+/* Call selection panel */
+
+.receipt-call-dialog {
+    position: fixed;
+
+    width: 85%;
+    max-width: 340px;
+    box-sizing: border-box;
+
+    padding: 30px 24px;
+    border: 1px solid var(--bronze);
+    border-radius: 8px;
+
+    background: var(--espresso);
+    color: var(--ivory);
+
+    text-align: center;
+}
+
+.receipt-call-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+.receipt-call-dialog h3 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 500;
+    margin: 0 0 10px;
+}
+
+.receipt-call-dialog p {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--sand);
+    margin: 0 0 20px;
+}
+
+.receipt-call-dialog a {
+    display: block;
+
+    padding: 14px 10px;
+    margin-top: 10px;
+
+    border: 1px solid var(--bronze);
+
+    color: var(--ivory);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.receipt-dialog-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--bronze);
+    font-size: 26px;
+    cursor: pointer;
+}
+
+
+/* Keyboard accessibility */
+
+.receipt-machine:focus-visible,
+.receipt-action:focus-visible,
+.receipt-call-dialog a:focus-visible,
+.receipt-dialog-close:focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 4px;
+}
+
+
+/* Laptop layout */
+
+@media (min-width: 1024px) {
+
+    .contact-receipt {
+        padding: 80px 5% 90px;
+    }
+
+    .receipt-heading {
+        font-size: 52px;
+        margin-bottom: 35px;
+    }
+
+    .receipt-assembly {
+        width: 350px;
+    }
+
+    .receipt-paper {
+        padding: 20px 18px 24px;
+        font-size: 13px;
+    }
+
+    .receipt-action {
+        font-size: 13px;
+    }
+
+    .receipt-total {
+        font-size: 14px;
+    }
+
+    .receipt-brand {
+        font-size: 44px;
+    }
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .receipt-machine,
+    .receipt-action {
+        transition: none;
+    }
+
+    .receipt-machine.printing .receipt-led {
+        animation: none;
+    }
+
 }
