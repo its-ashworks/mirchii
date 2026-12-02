@@ -181,7 +181,6 @@ updateRestaurantStatus();
 
 setInterval(updateRestaurantStatus, 60000);
 
-
 /* =========================================
    HEADER SCROLL BEHAVIOUR
 ========================================= */
@@ -191,19 +190,22 @@ const hero = document.querySelector(".hero");
 
 if (header && hero) {
 
+    let scrollPoint = 0;
+    let previousScrollState = null;
+    let navigationFrame = null;
+
     function updateNavigation() {
 
-        const scrollPoint = hero.offsetHeight / 2;
+        const isScrolled = window.scrollY > scrollPoint;
 
-        const isScrolled =
-            window.scrollY > scrollPoint;
+        if (isScrolled === previousScrollState) return;
+
+        previousScrollState = isScrolled;
 
         document.body.classList.toggle(
             "scrolled",
             isScrolled
         );
-
-        // Close the dropdown when the header disappears
 
         if (
             isScrolled &&
@@ -229,21 +231,41 @@ if (header && hero) {
 
     }
 
+    function scheduleNavigationUpdate() {
+
+        if (navigationFrame !== null) return;
+
+        navigationFrame = requestAnimationFrame(() => {
+
+            navigationFrame = null;
+
+            updateNavigation();
+
+        });
+
+    }
+
     window.addEventListener(
         "scroll",
-        updateNavigation,
+        scheduleNavigationUpdate,
         { passive: true }
     );
 
-    window.addEventListener(
-        "resize",
-        updateNavigation
-    );
+    const heroObserver = new ResizeObserver(entries => {
 
-    updateNavigation();
+        const entry = entries[0];
+
+        scrollPoint = entry.borderBoxSize
+            ? entry.borderBoxSize[0].blockSize / 2
+            : hero.offsetHeight / 2;
+
+        scheduleNavigationUpdate();
+
+    });
+
+    heroObserver.observe(hero);
 
 }
-
 
 /* =========================================
    FOODS & FLAVOURS INFINITE SLIDER

@@ -1209,3 +1209,15 @@ header img {
     }
 
 }
+
+/* Menu heading accessibility improvement */
+
+.menu-heading,
+.menu-heading .menu-first-line,
+.menu-heading .menu-second-line {
+    color: #A63D40;
+}
+
+.menu-heading .menu-mirchi {
+    color: var(--ivory);
+}
