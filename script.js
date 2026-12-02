@@ -1704,7 +1704,7 @@ machine.addEventListener("click", () => {
 
     const paperHeight = paper.getBoundingClientRect().height;
 
-    const duration = reducedMotion.matches ? 0 : 4200;
+    const duration = reducedMotion.matches ? 0 : 1600;
 
     let startTime;
 
@@ -1732,7 +1732,7 @@ machine.addEventListener("click", () => {
 
         const currentCycle = cycle - completedCycles;
 
-        const movement = Math.min(currentCycle / 0.85, 1);
+        const movement = currentCycle;
 
         const smoothMovement =
             movement * movement * (3 - 2 * movement);
