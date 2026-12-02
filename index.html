@@ -1,0 +1,1095 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mirchi - Taste of Bihar | Restaurant in Sonpur, Bihar</title>
+
+<meta name="description" content="Enjoy North Indian classics, Indo-Chinese favourites, freshly prepared tandoor delights and delicious rolls at Mirchi in Sonpur, Bihar.">
+
+<meta name="author" content="Mirchi - Taste of Bihar">
+
+<meta name="robots" content="index, follow">
+
+<meta name="theme-color" content="#0A0605">
+
+<link rel="icon" type="image/png" href="mirchi.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&family=Montserrat:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <!-- Mirchi Logo -->
+    <a href="#home" class="logo">
+        <img src="mirchi.png" alt="Mirchi - Taste of Bihar">
+    </a>
+
+    <!-- Quick Navigation -->
+
+<nav class="header-quick-links" aria-label="Quick navigation">
+
+    <a href="#contact">Visit Us</a>
+
+    <a href="#faq">FAQs</a>
+
+</nav>
+
+    <!-- Hamburger Button -->
+    <button class="hamburger"
+            id="hamburger"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Dropdown Navigation -->
+    <nav class="dropdown-menu" id="dropdown-menu">
+    <a href="#home">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="#about">About Us</a>
+    <a href="#celebrate">Celebrate with Mirchi</a>
+    <a href="#contact">Visit Us</a>
+    <a href="#faq">FAQs</a>
+</nav>
+
+</header>
+
+<!--resturant time-->
+
+<div class="restaurant-timing" id="restaurant-status">
+
+    <div class="timing-status">
+        <span class="timing-dot"></span>
+        <span id="status-text">CHECKING...</span>
+        <span id="opening-time"></span>
+    </div>
+
+</div>
+
+<!-- Hero Section -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <!-- LEFT SIDE -->
+        <div class="hero-copy">
+
+            <p class="hero-eyebrow">
+                INDO-CHINESE · NORTH INDIAN · TANDOOR
+            </p>
+
+            <h1 class="hero-heading">
+                <span class="first-line">A LITTLE <span class="mirchi-word">MIRCHI.</span></span>
+                <span class="soul-line">A LOT OF SOUL.</span>
+            </h1>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="hero-side">
+
+            <div class="hero-buttons">
+
+                <a href="menu.html" class="hero-button">
+                    Explore Menu
+                </a>
+
+                <a href="#celebrate" class="hero-button secondary-button">
+                Celebrate with Mirchi
+                </a>
+
+            </div>
+
+            <p class="hero-tagline">
+                Taste of Bihar
+            </p>
+
+            <p class="hero-description">
+                From bold Indo-Chinese flavours to timeless North Indian classics,
+                from the smoky magic of the tandoor to freshly rolled delights.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOODS & FLAVOURS SECTION -->
+
+<section class="foods-flavours" id="foods-flavours">
+
+    <div class="foods-content">
+
+        <h2 class="foods-heading">
+            FOODS <span>&</span> FLAVOURS
+        </h2>
+
+        <div class="food-slider">
+
+            <div class="food-track" id="food-track">
+
+                <!-- NORTH INDIAN -->
+                <div class="food-slide">
+                    <div class="food-image north-indian-glow">
+                        <img src="north-indian.jpg" alt="North Indian food">
+                    </div>
+                    <h3>North Indian</h3>
+                    <p class="food-hindi">उत्तर भारतीय</p>
+                </div>
+
+                <!-- INDO-CHINESE -->
+                <div class="food-slide">
+                    <div class="food-image chinese-glow">
+                        <img src="chinese.jpg" alt="Indo-Chinese food">
+                    </div>
+                    <h3>Indo-Chinese</h3>
+                    <p class="food-hindi">इंडो-चाइनीज़</p>
+                </div>
+
+                <!-- TANDOOR -->
+                <div class="food-slide">
+                    <div class="food-image tandoor-glow">
+                        <img src="tandoor.jpg" alt="Tandoor food">
+                    </div>
+                    <h3>Tandoor</h3>
+                    <p class="food-hindi">तंदूरी</p>
+                </div>
+
+                <!-- ROLLS -->
+                <div class="food-slide">
+                    <div class="food-image rolls-glow">
+                        <img src="rolls.jpg" alt="Delicious rolls">
+                    </div>
+                    <h3>Rolls</h3>
+                    <p class="food-hindi">रोल्स</p>
+                </div>
+
+                <!-- MORE TO EXPLORE -->
+                <div class="food-slide">
+                    <div class="food-image biryani-glow">
+                        <img src="biryani.jpg" alt="biryani">
+                    </div>
+                    <h3>Explore More</h3>
+                    <p class="food-hindi">और भी बहुत कुछ</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="food-indicators" id="food-indicators">
+            <button class="active" aria-label="Show North Indian"></button>
+            <button aria-label="Show Indo-Chinese"></button>
+            <button aria-label="Show Tandoor"></button>
+            <button aria-label="Show Rolls"></button>
+            <button aria-label="Show More to Explore"></button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MIRCHI SPECIALS -->
+
+<section class="mirchi-specials" id="mirchi-specials">
+
+    <p class="specials-eyebrow">
+        A TASTE OF OUR MENU
+    </p>
+
+    <h2 class="specials-heading">
+        Mirchi <em>Specials.</em>
+    </h2>
+
+    <div class="specials-paper">
+
+        <!-- Decorative Corners -->
+
+        <div class="specials-corners" aria-hidden="true">
+            <span>◆</span>
+            <span>◆</span>
+        </div>
+
+        <!-- Half and Full Price Headings -->
+
+        <div class="specials-price-head">
+            <span></span>
+            <span>HALF</span>
+            <span>FULL</span>
+        </div>
+
+        <!-- Garlic Naan -->
+
+        <div class="specials-dish">
+
+            <div class="specials-dish-name">
+                <i class="specials-mark specials-veg"></i>
+                <span>Garlic Naan</span>
+                <span class="specials-leader"></span>
+            </div>
+
+            <span></span>
+            <span class="specials-price">₹70</span>
+
+        </div>
+
+        <!-- Paneer Butter Masala -->
+
+        <div class="specials-dish">
+
+            <div class="specials-dish-name">
+                <i class="specials-mark specials-veg"></i>
+                <span>Paneer Butter Masala</span>
+                <span class="specials-leader"></span>
+            </div>
+
+            <span class="specials-price">₹170</span>
+            <span class="specials-price">₹330</span>
+
+        </div>
+
+        <!-- Mughlai Paratha -->
+
+        <div class="specials-dish">
+
+            <div class="specials-dish-name">
+                <i class="specials-mark specials-unknown"></i>
+                <span>Mughlai Paratha</span>
+                <span class="specials-leader"></span>
+            </div>
+
+            <span></span>
+            <span class="specials-price">₹150</span>
+
+        </div>
+
+        <!-- Chicken Chatpata -->
+
+        <div class="specials-dish">
+
+            <div class="specials-dish-name">
+                <i class="specials-mark specials-nonveg"></i>
+                <span>Chicken Chatpata</span>
+                <span class="specials-leader"></span>
+            </div>
+
+            <span class="specials-price">₹180</span>
+            <span class="specials-price">₹350</span>
+
+        </div>
+
+        <!-- Reshmi Kabab -->
+
+        <div class="specials-dish">
+
+            <div class="specials-dish-name">
+                <i class="specials-mark specials-nonveg"></i>
+                <span>Reshmi Kabab</span>
+                <span class="specials-leader"></span>
+            </div>
+
+            <span></span>
+            <span class="specials-price">₹299</span>
+
+        </div>
+
+        <p class="specials-ending">
+            Good food. Good company.
+        </p>
+
+    </div>
+
+    <!-- Explore Full Menu Button -->
+
+    <a href="menu.html" class="specials-button">
+        Explore Full Menu
+        <span aria-hidden="true">↗</span>
+    </a>
+
+</section>
+
+<!-- ABOUT MIRCHI SECTION -->
+<section class="about" id="about">
+
+    <div class="about-content">
+
+        <div class="about-label">
+            <span>A LITTLE ABOUT US</span>
+        </div>
+
+        <h2 class="about-heading">
+            GOOD FOOD.
+            <span>GOOD TIMES.</span>
+        </h2>
+
+        <div class="about-divider"></div>
+
+        <p class="about-description">
+            When me and my friends were in college our town had almost 
+            no good place where we can sit and eat together.
+            <span>So we started Mirchi, a place where families gather, 
+            friends catch up and people come together over good food.</span>
+        </p>
+
+        <div class="about-signature">
+            <span></span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CELEBRATE WITH MIRCHI SECTION -->
+
+<section class="celebrate" id="celebrate">
+
+    <div class="celebrate-panel">
+
+        <div class="celebrate-heading">
+
+            <p class="celebrate-label">A SPECIAL OCCASION · A SPECIAL PLACE</p>
+
+            <h2>CELEBRATE WITH MIRCHI</h2>
+
+            <p class="celebrate-intro">
+                Planning something special? Tell us a little about it
+                and we'll get in touch.
+            </p>
+
+        </div>
+
+        <div class="celebrate-divider"></div>
+
+        <form class="celebrate-form" id="celebrate-form">
+
+            <!-- NAME -->
+            <div class="form-group">
+                <label for="customer-name">Your name <span>*</span></label>
+                <input
+                    type="text"
+                    id="customer-name"
+                    name="customerName"
+                    placeholder="Enter your name"
+                    required
+                >
+            </div>
+
+            <!-- MOBILE NUMBER -->
+            <div class="form-group">
+                <label for="customer-mobile">Mobile number <span>*</span></label>
+                <input
+                    type="tel"
+                    id="customer-mobile"
+                    name="mobile"
+                    placeholder="Enter your 10-digit number"
+                    inputmode="numeric"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+            </div>
+
+            <!-- OCCASION -->
+            <div class="form-group">
+                <label for="occasion">Occasion <span>*</span></label>
+
+                <select id="occasion" name="occasion" required>
+                    <option value="" disabled selected>Select an occasion</option>
+                    <option value="Birthday">Birthday</option>
+                    <option value="Anniversary">Anniversary</option>
+                    <option value="Engagement">Engagement</option>
+                    <option value="Promotion / New Job">Promotion / New Job</option>
+                    <option value="Others">Others</option>
+                </select>
+            </div>
+
+            <!-- CUSTOM OCCASION -->
+            <div class="form-group" id="other-occasion-group" hidden>
+                <label for="other-occasion">Please specify your occasion <span>*</span></label>
+                <input
+                    type="text"
+                    id="other-occasion"
+                    name="otherOccasion"
+                    placeholder="Tell us the occasion"
+                >
+            </div>
+
+            <!-- PREFERRED DATE -->
+            <div class="form-group">
+                <label for="celebration-date">Preferred date <span>*</span></label>
+                <input
+                    type="date"
+                    id="celebration-date"
+                    name="date"
+                    required
+                >
+            </div>
+
+            <!-- NUMBER OF GUESTS -->
+            <div class="form-group">
+                <label for="guest-count">Number of guests <span>*</span></label>
+                <input
+                    type="number"
+                    id="guest-count"
+                    name="guests"
+                    placeholder="Enter number of guests"
+                    min="1"
+                    required
+                >
+            </div>
+
+            <!-- DIETARY PREFERENCE -->
+            <div class="form-group">
+                <label for="dietary">Dietary preference <small>(Optional)</small></label>
+
+                <select id="dietary" name="dietary">
+                    <option value="" selected>Select preference</option>
+                    <option value="Vegetarian">Veg</option>
+                    <option value="Non-Vegetarian">Non-Veg</option>
+                    <option value="Jain">Jain</option>
+                </select>
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="form-group">
+                <label for="customer-address">Address <small>(Optional)</small></label>
+                <input
+                    type="text"
+                    id="customer-address"
+                    name="address"
+                    placeholder="Enter your address"
+                >
+            </div>
+
+            <!-- SUBMIT -->
+            <button type="submit" class="celebrate-submit">
+                SEND ENQUIRY ON WHATSAPP
+                <span>↗</span>
+            </button>
+
+        </form>
+
+        <p class="celebrate-note">
+            We'll be happy to help make your celebration special.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FIND THE MIRCHI -->
+
+<section class="visit" id="contact">
+
+    <div class="visit-content">
+
+        <div class="visit-label">
+
+            <p class="visit-eyebrow">
+                VISIT US
+            </p>
+
+        </div>
+
+        <h2 class="visit-heading">
+    Come over.
+    <span lang="hi">मिर्ची चलें?</span>
+</h2>
+
+        <p class="visit-description">
+            Good food and good company
+            are closer than you think.
+        </p>
+
+        <div class="visit-map">
+
+            <iframe
+                src="https://maps.google.com/maps?q=25.7167582,85.1393996&z=16&output=embed"
+                title="Mirchi restaurant location"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+        <h3 class="visit-name">
+            Mirchi — Taste of Bihar
+        </h3>
+
+        <!-- RESTAURANT ADDRESS -->
+
+        <p class="visit-address">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+
+            <span>
+                Kushwaha Chowk, Bkarpur, Sonpur,
+                Bihar — 841101
+            </span>
+
+        </p>
+
+        <p class="visit-hours">
+            1:00 PM — 11:00 PM
+        </p>
+
+        <div class="visit-buttons">
+
+            <!-- GET DIRECTIONS -->
+
+            <a href="https://www.google.com/maps/dir/?api=1&destination=25.7167582,85.1393996"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="visit-direction">
+
+                Get Directions ↗
+
+            </a>
+
+            <div class="visit-secondary-buttons">
+
+                <!-- COPY LOCATION -->
+
+                <button type="button"
+                        class="visit-copy"
+                        id="copy-location">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="8" y="8" width="12" height="12" rx="2"/>
+                        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                    </svg>
+
+                    <span id="copy-location-text" aria-live="polite">
+                        Copy Location
+                    </span>
+
+                </button>
+
+                <!-- CALL RESTAURANT -->
+
+                <a href="tel:+918340716685"
+                   class="visit-call">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                        19.79 19.79 0 0 1-8.63-3.07
+                        19.5 19.5 0 0 1-6-6
+                        19.79 19.79 0 0 1-3.07-8.67
+                        A2 2 0 0 1 4.11 2h3
+                        a2 2 0 0 1 2 1.72
+                        12.84 12.84 0 0 0 .7 2.81
+                        a2 2 0 0 1-.45 2.11L8.09 9.91
+                        a16 16 0 0 0 6 6l1.27-1.27
+                        a2 2 0 0 1 2.11-.45
+                        12.84 12.84 0 0 0 2.81.7
+                        A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+
+                    Call Us
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FREQUENTLY ASKED QUESTIONS -->
+
+<section class="faq" id="faq">
+
+    <div class="faq-content">
+
+        <p class="faq-eyebrow">
+            GOOD TO KNOW
+        </p>
+
+        <h2 class="faq-heading">
+            Your questions.
+            <span>Our answers.</span>
+        </h2>
+
+        <div class="faq-list">
+
+            <!-- PARKING -->
+
+            <div class="faq-item">
+
+                <button type="button" class="faq-question" aria-expanded="false">
+                    <span class="faq-text">Is parking available?</span>
+                    <span class="faq-icon"></span>
+                </button>
+
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>Yes, parking is available for our guests.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SEATING -->
+
+            <div class="faq-item">
+
+                <button type="button" class="faq-question" aria-expanded="false">
+                    <span class="faq-text">Do you have AC and outdoor seating?</span>
+                    <span class="faq-icon"></span>
+                </button>
+
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>Yes. Choose between our air-conditioned cabins and outdoor seating, whichever suits your mood.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- VEG AND NON-VEG -->
+
+            <div class="faq-item">
+
+                <button type="button" class="faq-question" aria-expanded="false">
+                    <span class="faq-text">Do you serve both veg and non-veg food?</span>
+                    <span class="faq-icon"></span>
+                </button>
+
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>Absolutely! Our menu brings together a variety of vegetarian and non-vegetarian dishes.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ADDITIONAL QUESTIONS -->
+
+            <div class="faq-more" id="faq-more" hidden>
+
+                <!-- OPENING HOURS -->
+
+                <div class="faq-item">
+
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span class="faq-text">What are your opening hours?</span>
+                        <span class="faq-icon"></span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>We welcome you from 1:00 PM to 11:00 PM.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- TAKEAWAY -->
+
+                <div class="faq-item">
+
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span class="faq-text">Do you offer takeaway?</span>
+                        <span class="faq-icon"></span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Yes! You can order your favourite Mirchi dishes for takeaway and enjoy them wherever you like.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- TABLE RESERVATIONS -->
+
+                <div class="faq-item">
+
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span class="faq-text">Do you accept table reservations?</span>
+                        <span class="faq-icon"></span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>We welcome guests on a walk-in basis and do not accept regular table reservations.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- JAIN FOOD -->
+
+                <div class="faq-item">
+
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span class="faq-text">Is Jain food available?</span>
+                        <span class="faq-icon"></span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Jain food is not part of our regular menu but can be arranged in advance for special occasions and event bookings.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CELEBRATIONS -->
+
+                <div class="faq-item">
+
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span class="faq-text">Can I celebrate a special occasion at Mirchi?</span>
+                        <span class="faq-icon"></span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Of course! We'd love to be part of your special moments. Visit <a href="#celebrate">Celebrate with Mirchi</a> to plan your occasion.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- STILL CURIOUS -->
+
+        <div class="faq-curious">
+
+            <h3>Still curious?</h3>
+
+            <button type="button"
+                    class="faq-more-button"
+                    id="faq-more-button"
+                    aria-expanded="false"
+                    aria-controls="faq-more">
+
+                Show more questions
+                <span>↓</span>
+
+            </button>
+
+            <div class="faq-contact" id="faq-contact" hidden>
+
+                <a href="tel:+918340716685" class="faq-call">
+                    Give us a call. <span>↗</span>
+                </a>
+
+                <button type="button"
+                        class="faq-less-button"
+                        id="faq-less-button">
+
+                    Show less <span>↑</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MIRCHI WEBSITE FOOTER -->
+
+<footer class="site-footer" id="footer">
+
+    <!-- DECORATIVE AWNING -->
+
+    <div class="footer-decoration" aria-hidden="true">
+
+        <div class="footer-awning"></div>
+
+        <!-- PREMIUM BRONZE ORNAMENTS -->
+
+<div class="footer-ornaments">
+
+    <svg width="0" height="0" class="ornament-definitions">
+
+        <defs>
+
+            <!-- Antique bronze metallic finish -->
+
+            <linearGradient id="antique-bronze"
+                            x1="0%" y1="0%"
+                            x2="100%" y2="100%">
+
+                <stop offset="0%" stop-color="#786044"/>
+
+                <stop offset="45%" stop-color="#D2B78A"/>
+
+                <stop offset="70%" stop-color="#A28E6F"/>
+
+                <stop offset="100%" stop-color="#786044"/>
+
+            </linearGradient>
+
+
+            <!-- Diamond pendant -->
+
+            <g id="bronze-diamond">
+
+                <path d="M20 0 V14"
+                      stroke="#A28E6F"
+                      stroke-width="0.8"/>
+
+                <circle cx="20" cy="15"
+                        r="1.8"
+                        fill="url(#antique-bronze)"/>
+
+                <path d="M20 19 L26 29 L20 39 L14 29 Z"
+                      fill="none"
+                      stroke="url(#antique-bronze)"
+                      stroke-width="1.2"/>
+
+                <path d="M20 25 L22.5 29 L20 33 L17.5 29 Z"
+                      fill="#A28E6F"/>
+
+            </g>
+
+
+            <!-- Teardrop pendant -->
+
+            <g id="bronze-drop">
+
+                <path d="M20 0 V22"
+                      stroke="#A28E6F"
+                      stroke-width="0.8"/>
+
+                <circle cx="20" cy="23"
+                        r="1.8"
+                        fill="url(#antique-bronze)"/>
+
+                <path d="M20 27
+                         C18 33 12 38 15 43
+                         Q20 49 25 43
+                         C28 38 22 33 20 27Z"
+                      fill="url(#antique-bronze)"/>
+
+                <path d="M19 34 Q15 41 19 43"
+                      fill="none"
+                      stroke="#E0C7A0"
+                      stroke-width="0.7"/>
+
+            </g>
+
+        </defs>
+
+    </svg>
+
+
+    <!-- Seven alternating ornaments -->
+
+    <svg class="footer-ornament" viewBox="0 0 40 52">
+        <use href="#bronze-diamond"/>
+    </svg>
+
+    <svg class="footer-ornament" viewBox="0 0 40 52">
+        <use href="#bronze-drop"/>
+    </svg>
+
+    <svg class="footer-ornament" viewBox="0 0 40 52">
+        <use href="#bronze-diamond"/>
+    </svg>
+
+    <svg class="footer-ornament" viewBox="0 0 40 52">
+        <use href="#bronze-drop"/>
+    </svg>
+
+    <svg class="footer-ornament" viewBox="0 0 40 52">
+        <use href="#bronze-diamond"/>
+    </svg>
+
+    <svg class="footer-ornament" viewBox="0 0 40 52">
+        <use href="#bronze-drop"/>
+    </svg>
+
+    <svg class="footer-ornament" viewBox="0 0 40 52">
+        <use href="#bronze-diamond"/>
+    </svg>
+
+</div>
+
+    </div>
+
+
+    <div class="footer-content">
+
+        <!-- FEEDBACK -->
+
+        <div class="footer-feedback">
+
+            <h2>We're always listening.</h2>
+
+            <p>
+                Loved something? Think we could do better?
+            </p>
+
+            <a href="https://wa.me/918340716685?text=Hello%20Team%20Mirchi%21%0A%0AI%27d%20like%20to%20share%20some%20feedback%20about%20my%20experience%20at%20Mirchi.%0A%0AMy%20feedback%3A"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="footer-feedback-link">
+
+                Share your feedback
+                <span>↗</span>
+
+            </a>
+
+        </div>
+
+
+        <!-- CONTACT AND QUICK NAVIGATION -->
+
+        <div class="footer-information">
+
+            <!-- VISIT US -->
+
+            <div class="footer-contact">
+
+                <h3>VISIT US</h3>
+
+                <address>
+                    Kushwaha Chowk,<br>
+                    Bkarpur, Sonpur,<br>
+                    Bihar — 841101
+                </address>
+
+                <a href="https://www.google.com/maps/dir/?api=1&destination=25.7167582,85.1393996"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="footer-directions">
+
+                    Get directions ↗
+
+                </a>
+
+                <h3 class="footer-call-heading">
+                    CALL US
+                </h3>
+
+                <a href="tel:+919931981948">
+                    +91 99319 81948
+                </a>
+
+                <a href="tel:+918340716685">
+                    +91 83407 16685
+                </a>
+
+            </div>
+
+
+            <!-- ON THIS PAGE -->
+
+            <nav class="footer-navigation"
+                 aria-label="Footer navigation">
+
+                <h3>ON THIS PAGE</h3>
+
+                <a href="#home">Home</a>
+
+                <a href="#foods-flavours">
+                    Foods &amp; Flavours
+                </a>
+
+                <a href="#about">
+                    Our Story
+                </a>
+
+                <a href="#celebrate">
+                    Celebrate with Mirchi
+                </a>
+
+                <a href="#contact">
+                    Visit Us
+                </a>
+
+                <a href="#faq">
+                    FAQs
+                </a>
+
+            </nav>
+
+        </div>
+
+
+        <!-- MIRCHI BRAND IDENTITY -->
+
+        <div class="footer-brand">
+
+            <a href="#home" class="footer-logo">
+
+                <img src="mirchi.png"
+                     alt="Mirchi — Taste of Bihar"
+                     loading="lazy">
+
+            </a>
+
+            <div class="footer-roots">
+
+                <p class="footer-rooted">
+                    ROOTED IN BIHAR.
+                </p>
+
+                <p class="footer-established">
+                    SONPUR · EST. 2022
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACADEMIC CREDIT AND COPYRIGHT -->
+
+        <div class="footer-credits">
+
+            <p class="footer-designed">
+                Designed &amp; developed with care.
+            </p>
+
+            <p>
+                An academic web development project.
+            </p>
+
+            <p class="footer-copyright">
+                © 2026 Mirchi — Taste of Bihar
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

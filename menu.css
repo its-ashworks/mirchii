@@ -1,0 +1,1151 @@
+:root {
+    /* Background Colours */
+    --espresso: #0A0605;
+    --roast: #0D0906;
+    --cocoa: #0C0705;
+
+    /* Text Colours */
+    --ivory: #EEE1C6;
+    --sand: #C5BBA9;
+    --bronze: #A28E6F;
+
+    /* Accent Colours */
+    --burgundy: #7B1F24;
+    --crimson: #8B2C2E;
+
+    /* Menu Colours */
+    --paper: #121110;
+    --ink: #EEE1C6;
+    --rule: #A28E6F;
+    --menu-border: #39322B;
+    --menu-muted: #C5BBA9;
+
+    /* Dietary Colours */
+    --veg: #79A86B;
+    --nonveg: #C45A55;
+
+    /* Typography */
+    --font-display: 'Cormorant Garamond', serif;
+    --font-ui: 'Lato', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+    --font-hindi: 'Tiro Devanagari Hindi', serif;
+
+    /* Fine Grain Texture */
+    --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.065' filter='url(%23grain)'/%3E%3C/svg%3E");
+}
+
+
+/* ==============================
+   GLOBAL STYLING
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--espresso);
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ivory);
+    font-family: var(--font-ui);
+    position: relative;
+    isolation: isolate;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==============================
+   STATIONARY BACKGROUND
+============================== */
+
+.menu-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background: var(--espresso);
+
+    pointer-events: none;
+}
+
+main {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 0 4% 20px;
+}
+
+
+/* ==============================
+   MENU HEADER
+============================== */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 5%;
+
+    margin-left: -4.3478%;
+    margin-right: -4.3478%;
+
+    background: var(--espresso);
+
+    border-bottom: 1px solid
+        rgba(162, 142, 111, 0.18);
+}
+
+header a {
+    display: block;
+    text-decoration: none;
+}
+
+header img {
+    display: block;
+    width: 80px;
+    height: auto;
+}
+
+
+/* ==============================
+   CALL TO ORDER BUTTON
+============================== */
+
+.header-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: transparent;
+    color: var(--ivory);
+
+    border: 1px solid var(--burgundy);
+    border-radius: 3px;
+
+    padding: 10px 14px;
+
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+
+    transition: border-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.header-call svg {
+    width: 14px;
+    height: 14px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+}
+
+.header-call:hover {
+    border-color: var(--crimson);
+    color: var(--sand);
+}
+
+.header-call:active {
+    background: rgba(123, 31, 36, 0.1);
+}
+
+
+/* ==============================
+   MENU INTRODUCTION
+============================== */
+
+.menu-eyebrow {
+    font-family: var(--font-ui);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 3px;
+
+    color: var(--bronze);
+    text-align: center;
+
+    margin: 28px 0 20px;
+}
+
+.menu-heading {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 11vw, 58px);
+    font-weight: 600;
+    line-height: 1.05;
+
+    text-align: center;
+    color: var(--burgundy);
+
+    margin: 0 0 20px;
+}
+
+.menu-first-line,
+.menu-second-line {
+    display: block;
+}
+
+.menu-mirchi {
+    color: var(--ivory);
+
+    text-shadow:
+        0 0 18px rgba(238, 225, 198, 0.18);
+}
+
+.menu-second-line {
+    color: var(--burgundy);
+}
+
+.intro {
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.9;
+
+    color: var(--sand);
+    text-align: center;
+
+    margin: 0 0 22px;
+}
+
+
+/* ==============================
+   FREE HOME DELIVERY
+============================== */
+
+.delivery {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    background: transparent;
+
+    border-top: 1px solid
+        rgba(162, 142, 111, 0.22);
+
+    border-bottom: 1px solid
+        rgba(162, 142, 111, 0.22);
+
+    padding: 14px 0;
+    margin: 18px 0;
+}
+
+.delivery-icon {
+    width: 28px;
+    height: 28px;
+
+    color: var(--burgundy);
+
+    flex-shrink: 0;
+}
+
+.delivery-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.delivery-text span {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+
+    text-transform: uppercase;
+    color: var(--ivory);
+}
+
+.delivery-text small {
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 0.2px;
+
+    color: var(--sand);
+}
+
+
+/* ==============================
+   OBSIDIAN MENU SURFACE
+============================== */
+
+.paper {
+    background-color: var(--paper);
+    background-image: var(--grain);
+    background-size: 180px 180px;
+
+    color: var(--ink);
+
+    border: 1px solid var(--menu-border);
+
+    box-shadow:
+        0 16px 35px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 3px rgba(162, 142, 111, 0.04);
+
+    padding: 12px;
+}
+
+
+/* ==============================
+   DECORATIVE CORNERS
+============================== */
+
+.corners {
+    display: flex;
+    justify-content: space-between;
+
+    color: var(--bronze);
+    font-size: 8px;
+
+    margin-bottom: 5px;
+}
+
+.corners span {
+    width: 20px;
+    padding: 3px;
+
+    border-top: 1px solid var(--bronze);
+}
+
+.corners span:first-child {
+    border-left: 1px solid var(--bronze);
+}
+
+.corners span:last-child {
+    border-right: 1px solid var(--bronze);
+    text-align: right;
+}
+
+
+/* ==============================
+   STICKY MENU CONTROLS
+============================== */
+
+.controls {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    background-color: var(--paper);
+    background-image: var(--grain);
+    background-size: 180px 180px;
+
+    padding-top: 6px;
+    padding-bottom: 5px;
+}
+
+
+/* ==============================
+   DIETARY FILTERS
+============================== */
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 0;
+}
+
+.filters button[data-diet] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    min-height: 36px;
+
+    padding: 9px 12px;
+
+    border: 1px solid var(--menu-border);
+    border-radius: 3px;
+
+    background: transparent;
+    color: var(--sand);
+
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    white-space: nowrap;
+
+    transition: background 0.25s ease,
+                border-color 0.25s ease,
+                color 0.25s ease;
+}
+
+.filters button[data-diet][aria-pressed="true"] {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+
+    color: var(--ivory);
+}
+
+.filters button[data-diet]:hover {
+    border-color: var(--bronze);
+}
+
+.filters button[data-diet][aria-pressed="true"] .veg {
+    color: #B2D3A7;
+}
+
+.filters button[data-diet][aria-pressed="true"] .nonveg {
+    color: #F0A39F;
+}
+
+
+/* ==============================
+   SEARCH BUTTON
+============================== */
+
+#search-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    margin-left: auto;
+    padding: 7px;
+
+    border: 1px solid var(--menu-border);
+    border-radius: 3px;
+
+    background: transparent;
+    color: var(--bronze);
+
+    flex-shrink: 0;
+
+    transition: border-color 0.25s ease,
+                color 0.25s ease;
+}
+
+#search-toggle:hover,
+#search-toggle[aria-expanded="true"] {
+    border-color: var(--bronze);
+    color: var(--ivory);
+}
+
+#search-toggle svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ==============================
+   SEARCH FIELD
+============================== */
+
+#search {
+    display: block;
+
+    width: 100%;
+    padding: 12px;
+
+    margin: 8px 0;
+
+    border: 1px solid var(--menu-border);
+    border-radius: 3px;
+
+    background: var(--espresso);
+    color: var(--ivory);
+
+    font-family: var(--font-ui);
+    font-size: 16px;
+}
+
+#search::placeholder {
+    color: var(--bronze);
+    font-size: 12px;
+}
+
+#search:focus {
+    border-color: var(--bronze);
+    outline: none;
+}
+
+
+/* ==============================
+   CATEGORY NAVIGATION
+============================== */
+
+#categories {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+
+    border-top: 1px solid var(--menu-border);
+    border-bottom: 1px solid var(--menu-border);
+
+    margin-top: 8px;
+
+    scroll-behavior: smooth;
+}
+
+#categories::-webkit-scrollbar {
+    display: none;
+}
+
+#categories button {
+    flex-shrink: 0;
+
+    background: transparent;
+
+    border: 0;
+    border-bottom: 2px solid transparent;
+
+    padding: 13px 0;
+
+    color: var(--sand);
+
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 400;
+
+    white-space: nowrap;
+
+    transition: color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+#categories button.active {
+    color: var(--ivory);
+
+    border-bottom-color: var(--bronze);
+}
+
+#categories button:hover {
+    color: var(--ivory);
+}
+
+
+/* ==============================
+   CATEGORY SECTIONS
+============================== */
+
+.category {
+    padding-top: 25px;
+    scroll-margin-top: 130px;
+}
+
+.category-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 12px;
+}
+
+.number {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 500;
+    font-style: italic;
+
+    color: var(--bronze);
+
+    flex-shrink: 0;
+}
+
+.category-heading h2 {
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1;
+
+    color: var(--ivory);
+
+    margin: 0;
+}
+
+.hindi {
+    font-family: var(--font-hindi);
+    font-size: 14px;
+
+    color: var(--bronze);
+
+    margin-top: 4px;
+}
+
+.count {
+    margin-left: auto;
+
+    font-family: var(--font-ui);
+    font-size: 9px;
+
+    color: var(--bronze);
+
+    white-space: nowrap;
+}
+
+
+/* ==============================
+   DOUBLE DECORATIVE LINES
+============================== */
+
+.double-rule {
+    height: 5px;
+
+    border-top: 1px solid #786044;
+    border-bottom: 1px solid #786044;
+}
+
+
+/* ==============================
+   SUBCATEGORY HEADINGS
+============================== */
+
+.paper h3 {
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 600;
+    font-style: italic;
+
+    color: var(--bronze);
+
+    margin: 18px 0 8px;
+}
+
+
+/* ==============================
+   DISH AND PRICE LAYOUT
+============================== */
+
+.price-head,
+.dish {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) 48px 48px;
+
+    gap: 6px;
+    align-items: center;
+}
+
+.price-head {
+    font-family: var(--font-ui);
+    font-size: 9px;
+    text-align: right;
+
+    color: var(--bronze);
+
+    padding: 4px 0;
+}
+
+.dish {
+    padding: 12px 0;
+
+    border-bottom: 1px solid var(--menu-border);
+
+    font-size: 13px;
+}
+
+.dish-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    min-width: 0;
+
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.15;
+
+    color: var(--ivory);
+}
+
+.leader {
+    flex: 1;
+    min-width: 5px;
+
+    border-bottom: 1px dotted
+        rgba(162, 142, 111, 0.35);
+}
+
+.price {
+    font-family: var(--font-ui);
+    font-size: 13px;
+
+    color: var(--ivory);
+
+    text-align: right;
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==============================
+   VEG AND NON-VEG SYMBOLS
+============================== */
+
+.mark {
+    display: inline-grid;
+    place-items: center;
+
+    width: 11px;
+    height: 11px;
+
+    border: 1px solid currentColor;
+
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.veg {
+    color: var(--veg);
+}
+
+.nonveg {
+    color: var(--nonveg);
+}
+
+.veg::after {
+    content: "";
+
+    width: 5px;
+    height: 5px;
+
+    background: currentColor;
+
+    border-radius: 50%;
+}
+
+.nonveg::after {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    background: currentColor;
+
+    clip-path: polygon(
+        50% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+
+/* ==============================
+   MENU ENDING
+============================== */
+
+.end {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-style: italic;
+
+    color: var(--bronze);
+
+    text-align: center;
+
+    padding: 15px 0;
+    margin: 15px 0 0;
+}
+
+.signature {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 400;
+
+    color: var(--burgundy);
+
+    text-align: center;
+    letter-spacing: 0.5px;
+
+    padding: 15px 0;
+    margin: 10px 0 0;
+}
+
+
+/* ==============================
+   CALL SELECTION PANEL
+============================== */
+
+#call-dialog {
+    width: min(92%, 420px);
+    max-height: 85vh;
+
+    padding: 24px;
+
+    background: #241012;
+    color: var(--ivory);
+
+    border: 1px solid
+        rgba(162, 142, 111, 0.35);
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.6);
+
+    overflow-y: auto;
+}
+
+#call-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+
+    backdrop-filter: blur(3px);
+}
+
+#call-dialog h2 {
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.15;
+
+    color: var(--ivory);
+
+    margin: 0 0 12px;
+}
+
+#call-dialog h2 em {
+    color: var(--bronze);
+}
+
+#call-dialog p {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: var(--sand);
+}
+
+#call-dialog a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    background: rgba(162, 142, 111, 0.05);
+    color: var(--ivory);
+
+    text-decoration: none;
+
+    border: 1px solid
+        rgba(162, 142, 111, 0.4);
+
+    border-radius: 3px;
+
+    padding: 14px;
+    margin: 10px 0;
+
+    transition: background 0.3s ease;
+}
+
+#call-dialog a span {
+    color: var(--bronze);
+    white-space: nowrap;
+}
+
+#call-dialog a:hover {
+    background: rgba(162, 142, 111, 0.15);
+}
+
+#call-close {
+    float: right;
+
+    background: transparent;
+    border: 0;
+
+    font-size: 24px;
+
+    color: var(--bronze);
+
+    padding: 0 0 5px 10px;
+}
+
+#call-dialog p:last-child {
+    color: var(--bronze);
+
+    border-top: 1px solid
+        rgba(162, 142, 111, 0.25);
+
+    padding-top: 12px;
+    margin-bottom: 0;
+}
+
+
+/* ==============================
+   SMALL MOBILE SCREENS
+============================== */
+
+@media (max-width: 360px) {
+
+    .filters {
+        gap: 6px;
+    }
+
+    .filters button[data-diet] {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    #categories {
+        gap: 18px;
+    }
+
+    .dish-name {
+        font-size: 16px;
+    }
+
+    .dish,
+    .price-head {
+        grid-template-columns:
+            minmax(0, 1fr) 43px 43px;
+    }
+
+    .count {
+        font-size: 8px;
+    }
+
+    .category-heading {
+        gap: 8px;
+    }
+
+    .category-heading h2 {
+        font-size: 25px;
+    }
+
+    #call-dialog {
+        padding: 20px;
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html,
+    #categories {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+
+}
+
+/* ==============================
+   LAPTOP AND DESKTOP DESIGN
+============================== */
+
+@media (min-width: 1024px) {
+
+    /* Wider Website */
+
+    main {
+        max-width: 1280px;
+        padding: 0 4% 30px;
+    }
+
+    /* Header */
+
+    header {
+        padding: 20px 4%;
+        margin: 0;
+    }
+
+    header img {
+        width: 115px;
+    }
+
+    .header-call {
+        font-size: 13px;
+        padding: 12px 20px;
+    }
+
+    /* Menu Introduction */
+
+    .menu-eyebrow {
+        font-size: 11px;
+        letter-spacing: 4px;
+        margin: 30px 0 15px;
+    }
+
+    .menu-heading {
+        font-size: 68px;
+        margin-bottom: 15px;
+    }
+
+    .menu-first-line,
+    .menu-second-line {
+        display: inline;
+    }
+
+    .intro {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .intro br {
+        display: none;
+    }
+
+    /* Free Home Delivery */
+
+    .delivery {
+        margin: 20px 0;
+        padding: 15px 0;
+    }
+
+    .delivery-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .delivery-text span {
+        font-size: 12px;
+    }
+
+    .delivery-text small {
+        font-size: 11px;
+    }
+
+    /* Menu Surface */
+
+    .paper {
+        padding: 25px 35px;
+    }
+
+    /* Dietary Filters */
+
+    .filters {
+        gap: 12px;
+    }
+
+    .filters button[data-diet] {
+        font-size: 13px;
+        padding: 11px 20px;
+        min-height: 42px;
+    }
+
+    /* Search Button */
+
+    #search-toggle {
+        width: 42px;
+        height: 42px;
+    }
+
+    /* Category Navigation */
+
+    #categories {
+        gap: 28px;
+    }
+
+    #categories button {
+        font-size: 14px;
+        padding: 16px 0;
+    }
+
+    /* Category Headings */
+
+    .category {
+        padding-top: 35px;
+    }
+
+    .category-heading {
+        gap: 18px;
+    }
+
+    .number {
+        font-size: 48px;
+    }
+
+    .category-heading h2 {
+        font-size: 36px;
+    }
+
+    .hindi {
+        font-size: 17px;
+    }
+
+    .count {
+        font-size: 11px;
+    }
+
+    /* Subcategory Headings */
+
+    .paper h3 {
+        font-size: 28px;
+    }
+
+    /* Dish Names and Prices */
+
+    .dish,
+    .price-head {
+        grid-template-columns:
+            minmax(0, 1fr) 90px 90px;
+
+        gap: 15px;
+    }
+
+    .dish {
+        padding: 15px 0;
+    }
+
+    .dish-name {
+        font-size: 22px;
+    }
+
+    .price {
+        font-size: 15px;
+    }
+
+    .price-head {
+        font-size: 11px;
+    }
+
+    /* Menu Ending */
+
+    .end {
+        font-size: 23px;
+    }
+
+    .signature {
+        font-size: 13px;
+    }
+
+}

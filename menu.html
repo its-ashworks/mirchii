@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Menu | Mirchi - Taste of Bihar, Sonpur</title>
+
+<meta name="description" content="Explore the Mirchi restaurant menu featuring North Indian dishes, Indo-Chinese favourites, tandoor, naan, rolls and more in Sonpur, Bihar.">
+
+<meta name="author" content="Mirchi - Taste of Bihar">
+
+<meta name="robots" content="index, follow">
+
+<meta name="theme-color" content="#0A0605">
+
+<link rel="icon" type="image/png" href="mirchi.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&family=Montserrat&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+    <!-- Stationary Background -->
+    <div class="menu-background" aria-hidden="true"></div>
+
+    <main>
+
+        <!-- Menu Header -->
+        <header>
+    <a href="index.html">
+        <img src="mirchi.png" alt="Mirchi home">
+    </a>
+
+    <button id="call-open" class="header-call">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+            19.79 19.79 0 0 1-8.63-3.07
+            19.5 19.5 0 0 1-6-6
+            19.79 19.79 0 0 1-3.07-8.67
+            A2 2 0 0 1 4.11 2h3
+            a2 2 0 0 1 2 1.72
+            12.84 12.84 0 0 0 .7 2.81
+            a2 2 0 0 1-.45 2.11L8.09 9.91
+            a16 16 0 0 0 6 6l1.27-1.27
+            a2 2 0 0 1 2.11-.45
+            12.84 12.84 0 0 0 2.81.7
+            A2 2 0 0 1 22 16.92z"/>
+        </svg>
+
+        call to order
+
+    </button>
+</header>
+
+        <!-- Menu Introduction -->
+        <p class="menu-eyebrow">
+    DISCOVER OUR FLAVOURS
+</p>
+
+<h1 class="menu-heading">
+    <span class="menu-first-line">
+        THE <span class="menu-mirchi">MIRCHI</span>
+    </span>
+    <span class="menu-second-line">MENU</span>
+</h1>
+
+<p class="intro">
+    Good food. Familiar flavours.<br>
+    Something for every mood.
+</p>
+
+        <!-- Free Delivery Announcement -->
+        <div class="delivery">
+
+    <svg class="delivery-icon"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.4"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+
+        <circle cx="5.5" cy="17.5" r="3.5"/>
+        <circle cx="18.5" cy="17.5" r="3.5"/>
+
+        <path d="M5.5 17.5L10 9L14 17.5H5.5"/>
+        <path d="M14 17.5L17 6H14"/>
+        <path d="M8 9H12"/>
+        <path d="M17 6L18.5 17.5"/>
+
+    </svg>
+
+    <div class="delivery-text">
+
+        <span>Free home delivery</span>
+
+        <small>On orders of ₹500 or more</small>
+
+    </div>
+
+</div>
+
+        <!-- Ivory Menu Paper -->
+        <article class="paper">
+
+            <!-- Decorative Corners -->
+            <div class="corners" aria-hidden="true">
+                <span>◆</span>
+                <span>◆</span>
+            </div>
+
+            <!-- Sticky Menu Controls -->
+            <div class="controls">
+
+                <div class="filters">
+
+                    <button data-diet="all" aria-pressed="true">
+                        All
+                    </button>
+
+                    <button data-diet="veg" aria-pressed="false">
+                        <i class="mark veg"></i>
+                        Veg
+                    </button>
+
+                    <button data-diet="nonveg" aria-pressed="false">
+                        <i class="mark nonveg"></i>
+                        Non-Veg
+                    </button>
+
+                    <!-- Search Icon -->
+                    <button id="search-toggle"
+                            aria-label="Search menu"
+                            aria-expanded="false">
+
+                        <svg width="22" height="22"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.6">
+
+                            <circle cx="10" cy="10" r="6"/>
+                            <path d="m15 15 6 6"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+                <!-- Search Field -->
+                <input id="search"
+                       type="search"
+                       placeholder="Search paneer, naan, noodles..."
+                       aria-label="Search dishes"
+                       hidden>
+
+                <!-- Horizontal Category Navigation -->
+                <nav id="categories"
+                     aria-label="Menu categories">
+                </nav>
+
+            </div>
+
+            <!-- All Dishes Generated Through JavaScript -->
+            <div id="dishes"></div>
+
+            <p class="end">
+                Good food. Good company.
+            </p>
+
+        </article>
+
+        <p class="signature">
+            A LITTLE मिर्ची. A LOT OF SOUL.
+        </p>
+
+    </main>
+
+    <!-- Call Selection Panel -->
+    <dialog id="call-dialog">
+
+        <button id="call-close" aria-label="Close">
+            ×
+        </button>
+
+        <h2>Order from <em>Mirchi.</em></h2>
+
+        <p>Give us a call to place your order.</p>
+
+        <a href="tel:+919934981948">
+            +91 99349 81948
+            <span>Call ↗</span>
+        </a>
+
+        <a href="tel:+918340716685">
+            +91 83407 16685
+            <span>Call ↗</span>
+        </a>
+
+        <p>1:00 PM – 11:00 PM</p>
+
+        <p>Free home delivery · Minimum order ₹500</p>
+
+    </dialog>
+
+    <script src="menu.js"></script>
+
+</body>
+
+</html>
