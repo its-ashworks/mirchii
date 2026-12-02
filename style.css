@@ -2148,3 +2148,208 @@ a:focus-visible {
     }
 
 }
+
+/* FULL-SCREEN MOBILE HERO */
+
+@media (max-width: 767px) {
+
+    .hero {
+        min-height: 100svh;
+        padding: 115px 5% 35px;
+        box-sizing: border-box;
+        display: block;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: none;
+        text-align: center;
+    }
+
+    .hero-eyebrow {
+        font-size: clamp(8px, 2.2vw, 11px);
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+    }
+
+    .hero-heading {
+        font-size: clamp(48px, 15vw, 85px);
+        line-height: 1;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-heading .first-line,
+    .hero-heading .soul-line {
+        color: #9E2635;
+    }
+
+    .hero-heading .mirchi-word {
+        font-size: 1.15em;
+    }
+
+    .hero-buttons {
+        width: 100%;
+        margin-top: 40px;
+        gap: 14px;
+    }
+
+    .hero-buttons .hero-button {
+        width: 78%;
+        max-width: 340px;
+        min-height: 52px;
+        padding: 16px 12px;
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .hero-tagline {
+        margin-top: 35px;
+        font-size: 30px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+        line-height: 1.9;
+        max-width: 330px;
+    }
+
+}
+@media (max-width: 767px) {
+
+    .food-image {
+        width: clamp(200px, 60vw, 280px);
+        margin-bottom: 18px;
+    }
+
+    .food-slider {
+        padding-bottom: 20px;
+    }
+
+    .food-slide .food-hindi {
+        margin-top: 5px;
+    }
+
+    .food-indicators {
+        margin-top: 0;
+    }
+
+}
+
+.specials-price-head {
+    color: var(--sand);
+}
+
+.specials-leader {
+    border-bottom-color: rgba(162, 142, 111, 0.45);
+}
+
+@media (max-width: 767px) {
+
+    .celebrate-form {
+        gap: 17px;
+    }
+
+    .form-group {
+        gap: 7px;
+    }
+
+    .form-group input::placeholder {
+        color: var(--sand);
+        opacity: 0.75;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .visit {
+        padding-bottom: 25px;
+    }
+
+    .faq {
+        padding-top: 20px;
+    }
+
+}
+
+.faq-more-button,
+.faq-less-button {
+    color: var(--sand);
+}
+
+@media (max-width: 767px) {
+
+    .footer-contact address {
+        font-size: 12px;
+        color: var(--ivory);
+    }
+
+    .footer-information a {
+        font-size: 13px;
+        color: var(--ivory);
+    }
+
+    .footer-information h3 {
+        font-size: 11px;
+        color: var(--sand);
+    }
+
+    .footer-feedback p {
+        font-size: 12px;
+    }
+
+    .footer-credits p {
+        font-size: 10px;
+    }
+
+}
+
+/* FOOTER PIXEL MOSAIC */
+
+.footer-pixels {
+    width: 100%;
+    height: 115px;
+    position: relative;
+    overflow: hidden;
+    background: var(--footer-bg);
+    margin-top: 0px;
+    pointer-events: none;
+}
+
+.footer-pixel {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: var(--pixel-color);
+    opacity: 0.6;
+    animation: pixelGlow var(--duration) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+}
+
+@keyframes pixelGlow {
+    0% {
+        opacity: 0.15;
+    }
+
+    100% {
+        opacity: 0.85;
+    }
+}
+
+@media (min-width: 1024px) {
+    .footer-pixels {
+        height: 200px;
+    }
+
+    .footer-pixel {
+        width: 9px;
+        height: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-pixel {
+        animation: none;
+        opacity: 0.6;
+    }
+}

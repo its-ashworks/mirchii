@@ -1587,3 +1587,82 @@ document.addEventListener(
     }
 );
 
+/* FOOTER PIXEL MOSAIC */
+
+(() => {
+    const mosaic = document.getElementById("footer-pixels");
+
+    if (!mosaic) return;
+
+    const colors = [
+        "var(--burgundy)",
+        "var(--burgundy)",
+        "var(--crimson)",
+        "var(--crimson)",
+        "var(--bronze)",
+        "var(--sand)",
+        "var(--ivory)"
+    ];
+
+    function createPixels() {
+        mosaic.innerHTML = "";
+
+        const desktop = window.innerWidth >= 1024;
+        const size = desktop ? 11 : 9;
+        const columns = Math.floor(mosaic.clientWidth / size);
+        const rows = Math.floor(mosaic.clientHeight / size);
+
+        const fragment = document.createDocumentFragment();
+
+        for (let x = 0; x < columns; x++) {
+
+            const height = Math.min(
+    rows,
+    Math.floor(
+        3 + Math.random() * 5 +
+        (Math.sin(x * 0.45) + 1) * 3
+    )
+);
+
+            for (let y = 0; y < height; y++) {
+
+                if (y > 2 && Math.random() < 0.28) continue;
+
+                const pixel = document.createElement("span");
+
+                pixel.className = "footer-pixel";
+
+                pixel.style.left = `${x * size}px`;
+                pixel.style.bottom = `${y * size}px`;
+
+                pixel.style.setProperty(
+                    "--pixel-color",
+                    colors[Math.floor(Math.random() * colors.length)]
+                );
+
+                pixel.style.setProperty(
+                    "--duration",
+                    `${3 + Math.random() * 5}s`
+                );
+
+                pixel.style.setProperty(
+                    "--delay",
+                    `${-Math.random() * 8}s`
+                );
+
+                fragment.appendChild(pixel);
+            }
+        }
+
+        mosaic.appendChild(fragment);
+    }
+
+    createPixels();
+
+    let resizeTimer;
+
+    window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(createPixels, 200);
+    });
+})();
